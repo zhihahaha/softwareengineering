@@ -1,0 +1,26 @@
+{
+    "1": {
+        "CWE": "N/A",
+        "name": "SQLAlchemyMappedGenericAnnotation",
+        "File": "models/entities.py",
+        "Line": "28-32",
+        "At": "id: Mapped[int] = mapped_column(primary_key=True)",
+        "Reason": "Mapped[int] 是 SQLAlchemy 2.x 声明式 ORM 的标准类型注解形式，并非对不可下标对象进行非法下标操作。静态解析器若报告 Mapped 不可下标，属于对 SQLAlchemy 动态/泛型 API 的解析能力不足，不是项目代码缺陷。"
+    },
+    "2": {
+        "CWE": "N/A",
+        "name": "SQLAlchemyFunctionCountCall",
+        "File": "services/statistics_service.py",
+        "Line": "49-50",
+        "At": "hotel_total = session.scalar(select(func.count(Hotel.id))) or 0",
+        "Reason": "sqlalchemy.func.count 是 SQLAlchemy 提供的 SQL 函数表达式构造接口，可以正常调用并构造 COUNT 查询。若静态分析将 func.count 判断为不可调用，属于对 SQLAlchemy 动态函数接口的误判。"
+    },
+    "3": {
+        "CWE": "N/A",
+        "name": "IntentionalModelImportForMetadataRegistration",
+        "File": "database/db.py",
+        "Line": "36-39",
+        "At": "import models.entities  # noqa: F401\n\nBase.metadata.create_all(bind=engine)",
+        "Reason": "该导入虽然没有在当前函数中直接引用名称，但其作用是导入 ORM 实体模块，使模型类注册到 Base.metadata，之后 create_all 才能创建对应数据表。不能仅因未显式使用导入名称就认定为冗余导入。"
+    }
+}

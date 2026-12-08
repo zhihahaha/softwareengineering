@@ -1,0 +1,38 @@
+[
+  {
+    "tool": "Pylint",
+    "message_id": "W0611",
+    "symbol": "unused-import",
+    "type": "warning",
+    "file": "models/entities.py",
+    "line": 6,
+    "column": 0,
+    "message": "Unused Boolean imported from sqlalchemy",
+    "classification": "true_positive",
+    "reason": "该导入的 Boolean 在文件中没有被使用，属于真实的未使用导入诊断。"
+  },
+  {
+    "tool": "Pylint",
+    "message_id": "C0301",
+    "symbol": "line-too-long",
+    "type": "convention",
+    "file": "services/auth_service.py",
+    "line": 15,
+    "column": 0,
+    "message": "Line too long (103/100)",
+    "classification": "true_positive",
+    "reason": "该行长度为 103 个字符，超过当前 Pylint 配置的 100 字符限制，诊断成立。属于代码规范问题，不代表程序运行错误。"
+  },
+  {
+    "tool": "Pylint",
+    "message_id": "W0718",
+    "symbol": "broad-exception-caught",
+    "type": "warning",
+    "file": "ui/main_window.py",
+    "line": 174,
+    "column": 8,
+    "message": "Catching too general exception Exception",
+    "classification": "true_positive",
+    "reason": "该处直接捕获基类 Exception，捕获范围较宽，可能掩盖未预期的程序错误。Pylint 对宽泛异常捕获的诊断成立；该写法也可能是界面统一显示错误信息的设计选择，因此记录为代码质量问题，而非已确认的运行故障。"
+  }
+]

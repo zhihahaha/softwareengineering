@@ -1,0 +1,18 @@
+{
+    "1": {
+        "CWE": "CWE-863",
+        "name": "CustomerOperationMissingRoleValidation",
+        "File": "services/order_service.py",
+        "Line": "90-93, 164-168",
+        "At": "if order.customer_id != customer.id:\n    raise PermissionError(\"只能取消自己的订单\")",
+        "Reason": "cancel_by_customer 和 modify_order 只比较传入对象的 id，没有像 create_order 一样验证传入对象确实是 Customer。Customer、HotelStaff 等模型分别使用独立数据表的主键，ID 可以相同；将 HotelStaff 对象传入顾客专属方法时，若 ID 与订单 customer_id 相同，就可能通过检查并取消或修改该顾客订单。应在两个方法入口增加 isinstance(customer, Customer) 校验。"
+    },
+    "2": {
+        "CWE": "CWE-20",
+        "name": "BooleanAcceptedAsIntegerInput",
+        "File": "services/order_service.py",
+        "Line": "29-30",
+        "At": "if not isinstance(guest_count, int) or guest_count <= 0:\n    raise ValueError(\"入住人数必须为正整数\")",
+        "Reason": "Python 中 bool 是 int 的子类，isinstance(True, int) 返回 True。因此传入 guest_count=True 会被当作 1 人接受，与“入住人数必须为正整数”的整数输入约束不符。类似检查也出现在 HotelSearchService.search 的 guests 和 RoomService 的 capacity、total_rooms 校验中。可改为 type(value) is not int，或显式排除 bool。"
+    }
+}

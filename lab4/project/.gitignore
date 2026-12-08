@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.pylint.d/
+.idea/
+.vscode/
+data/*.db
+
+# Test and coverage artifacts
+.hypothesis/
+.coverage
+htmlcov/

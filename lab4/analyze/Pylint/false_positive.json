@@ -1,0 +1,26 @@
+[
+  {
+    "tool": "Pylint",
+    "message_id": "E1136",
+    "symbol": "unsubscriptable-object",
+    "type": "error",
+    "file": "models/entities.py",
+    "line": 38,
+    "column": 8,
+    "message": "Value 'Mapped' is unsubscriptable",
+    "classification": "false_positive",
+    "reason": "项目使用 SQLAlchemy 2.x 的声明式 ORM 类型标注，Mapped[int] 是其合法的泛型类型声明。该提示来自 Pylint/astroid 对 SQLAlchemy 类型的静态推断限制，不是源码错误。"
+  },
+  {
+    "tool": "Pylint",
+    "message_id": "E0611",
+    "symbol": "no-name-in-module",
+    "type": "error",
+    "file": "main.py",
+    "line": 5,
+    "column": 0,
+    "message": "No name 'QApplication' in module 'PySide6.QtWidgets'",
+    "classification": "false_positive",
+    "reason": "QApplication 是 PySide6.QtWidgets 提供的有效类，项目入口使用该类创建 Qt 应用。Pylint 未能正确解析 PySide6 的扩展模块接口，因此该诊断属于误报。"
+  }
+]
